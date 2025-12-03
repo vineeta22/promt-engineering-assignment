@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{BRAND}} — Clean Responsive UI</title>
+  <meta name="description" content="Simple responsive template for {{BRAND}} built with Tailwind CSS utilities." />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Small helpers */
+    .constrain-img { max-width: 720px; width: 100%; height: auto; }
+    /* Slightly stronger focus ring for accessibility */
+    :where(input, textarea, button):focus { outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); border-color: rgb(59 130 246); }
+  </style>
+</head>
+<body class="antialiased text-gray-800 bg-white">
+
+  <!-- HEADER / NAV -->
+  <header class="w-full border-b bg-white" role="banner">
+    <nav class="flex items-center justify-between px-4 py-3 mx-auto max-w-7xl" aria-label="Primary navigation">
+      <a href="#" class="flex items-center gap-3" aria-label="{{BRAND}} home">
+        <img id="logoImg" src="{{IMAGE_URL}}" alt="{{BRAND}} logo" class="w-8 h-8 object-cover rounded" width="32" height="32" loading="lazy" onerror="this.style.display='none'">
+        <span id="brandText" class="text-lg font-semibold text-gray-900">{{BRAND}}</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-6 text-gray-700" role="menubar" aria-label="Main">
+        <li role="none"><a role="menuitem" href="#hero" class="hover:text-gray-900">Home</a></li>
+        <li role="none"><a role="menuitem" href="#features" class="hover:text-gray-900">Features</a></li>
+        <li role="none"><a role="menuitem" href="#contact" class="hover:text-gray-900">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="hidden md:inline-block px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700">Get Started</a>
+
+      <button id="mobileMenuButton" class="md:hidden p-2 rounded-lg border text-gray-700" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="md:hidden hidden px-4 pb-4" role="dialog" aria-modal="false" aria-label="Mobile menu">
+      <ul class="flex flex-col gap-3 text-gray-700">
+        <li><a href="#hero" class="block py-1">Home</a></li>
+        <li><a href="#features" class="block py-1">Features</a></li>
+        <li><a href="#contact" class="block py-1">Contact</a></li>
+        <li><a href="#contact" class="block w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg">Get Started</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="hero" class="w-full bg-white py-16">
+      <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-4">
+          <p class="text-sm font-medium text-blue-600 uppercase tracking-wide"> {{BRAND}} • Your Trusted Solution</p>
+          <h1 class="text-3xl md:text-5xl font-bold text-gray-900 leading-tight">Build Better Digital Experiences With Ease</h1>
+          <p class="text-gray-600 text-base md:text-lg">Create beautiful, fast, and responsive websites using simple tools and clean design principles.</p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#contact" class="px-6 py-3 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 text-center">Get Started</a>
+            <a href="#features" class="px-6 py-3 border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-100 text-center">Learn More</a>
+          </div>
+        </div>
+
+        <div class="flex justify-center md:justify-end">
+          <div class="relative w-full flex items-center justify-center">
+            <img id="heroImg" src="{{IMAGE_URL}}" alt="Hero illustration for {{BRAND}}" class="constrain-img rounded-lg shadow-lg object-cover" width="720" height="480" loading="eager" onerror="handleHeroFallback()">
+            <div id="heroFallback" class="hidden absolute inset-0 flex items-center justify-center p-6 pointer-events-none" aria-hidden="true">
+              <svg width="420" height="300" viewBox="0 0 840 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fallbackTitle"><title id="fallbackTitle">Illustration fallback for {{BRAND}}</title><rect x="0" y="0" width="840" height="600" rx="24" fill="#f8fafc"/><g transform="translate(60,60)"><rect x="0" y="0" width="360" height="200" rx="16" fill="#e0f2fe"/><rect x="420" y="0" width="300" height="140" rx="12" fill="#eef2ff"/><rect x="0" y="240" width="680" height="140" rx="12" fill="#f1f5f9"/><circle cx="540" cy="320" r="28" fill="#bfdbfe"/></g></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="w-full bg-gray-50 py-16">
+      <div class="max-w-7xl mx-auto px-4">
+        <header class="mb-8 text-center">
+          <p class="text-sm font-medium text-blue-600 uppercase tracking-wide">Why {{BRAND}}</p>
+          <h2 class="mt-2 text-2xl md:text-3xl font-semibold text-gray-900">Powerful features to speed up your work</h2>
+          <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Simple, accessible, and thoughtfully designed building blocks that help you deliver beautiful products faster.</p>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-white p-6 rounded-lg shadow-sm" role="article" aria-labelledby="feature-1-title">
+            <div class="flex items-start gap-4">
+              <span class="flex-none bg-blue-50 p-3 rounded-md" aria-hidden="true"><svg class="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="currentColor"/></svg></span>
+              <div><h3 id="feature-1-title" class="text-lg font-medium text-gray-900">Blazing Fast</h3><p class="mt-2 text-gray-600">Optimized code and lightweight styles deliver fast load times and smooth interactions across devices.</p></div>
+            </div>
+          </article>
+
+          <article class="bg-white p-6 rounded-lg shadow-sm" role="article" aria-labelledby="feature-2-title">
+            <div class="flex items-start gap-4">
+              <span class="flex-none bg-green-50 p-3 rounded-md" aria-hidden="true"><svg class="w-6 h-6 text-green-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l7 4v5c0 5-3.8 9.7-7 11-3.2-1.3-7-6-7-11V6l7-4z" fill="currentColor"/><path d="M9.5 12.5l1.8 1.8L15 10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><h3 id="feature-2-title" class="text-lg font-medium text-gray-900">Secure by Design</h3><p class="mt-2 text-gray-600">Built with best practices for privacy and security so your data and users stay protected.</p></div>
+            </div>
+          </article>
+
+          <article class="bg-white p-6 rounded-lg shadow-sm" role="article" aria-labelledby="feature-3-title">
+            <div class="flex items-start gap-4">
+              <span class="flex-none bg-indigo-50 p-3 rounded-md" aria-hidden="true"><svg class="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="8" height="8" fill="currentColor"/><rect x="13" y="3" width="8" height="8" fill="currentColor" opacity="0.8"/><rect x="3" y="13" width="8" height="8" fill="currentColor" opacity="0.6"/><rect x="13" y="13" width="8" height="8" fill="currentColor" opacity="0.4"/></svg></span>
+              <div><h3 id="feature-3-title" class="text-lg font-medium text-gray-900">Flexible Layouts</h3><p class="mt-2 text-gray-600">Responsive, composable components let you build layouts that adapt to any screen size.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="w-full bg-white py-16">
+      <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+        <!-- FORM -->
+        <div>
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-4">Get in Touch</h2>
+          <p class="text-gray-600 mb-6">Fill out the form and we’ll get back to you shortly.</p>
+
+          <form id="contactForm" class="space-y-4" novalidate>
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700">Name *</label>
+              <input required id="name" name="name" type="text" class="mt-1 w-full px-4 py-2 border rounded-lg" placeholder="Your name" aria-required="true">
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700">Email *</label>
+              <input required id="email" name="email" type="email" class="mt-1 w-full px-4 py-2 border rounded-lg" placeholder="you@example.com" aria-required="true">
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-700">Message *</label>
+              <textarea required id="message" name="message" rows="6" class="mt-1 w-full px-4 py-3 border rounded-lg" placeholder="Write your message..." aria-required="true"></textarea>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <button type="submit" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700">Send Message</button>
+              <button type="button" id="clearBtn" class="px-6 py-3 border border-gray-300 text-gray-700 bg-white rounded-lg hover:bg-gray-50">Clear</button>
+            </div>
+
+            <!-- status messages -->
+            <p id="formMessage" class="hidden text-sm mt-2" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- CONTACT INFO (improved format) -->
+        <aside class="bg-gray-50 p-6 rounded-lg shadow-sm" aria-labelledby="contactInfoTitle">
+          <h3 id="contactInfoTitle" class="text-xl font-semibold text-gray-900 mb-4">Contact Information</h3>
+
+          <!-- Use a compact list with labels and actions -->
+          <dl class="grid grid-cols-1 gap-6">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 12a4 4 0 10-8 0 4 4 0 008 0z" fill="currentColor"/><path d="M12 2a10 10 0 100 20 10 10 0 000-20z" stroke="currentColor" stroke-width="0"/></svg>
+              <div>
+                <dt class="text-sm font-medium text-gray-600">Email</dt>
+                <dd class="mt-1 text-gray-800"><a href="mailto:{{EMAIL}}" class="hover:underline">{{EMAIL}}</a></dd>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5l7 7-7 7M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <dt class="text-sm font-medium text-gray-600">Phone</dt>
+                <dd class="mt-1 text-gray-800"><a href="tel:{{PHONE}}" class="hover:underline">{{PHONE}}</a></dd>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>
+              <div>
+                <dt class="text-sm font-medium text-gray-600">Location</dt>
+                <dd class="mt-1 text-gray-800">{{LOCATION}}</dd>
+              </div>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <script>
+        (function () {
+          const form = document.getElementById('contactForm');
+          const clearBtn = document.getElementById('clearBtn');
+          const status = document.getElementById('formMessage');
+
+          function showStatus(text, type = 'success') {
+            status.textContent = text;
+            status.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            status.classList.add(type === 'success' ? 'text-green-600' : 'text-red-600');
+          }
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const message = form.message.value.trim();
+
+            // front-end validation
+            if (!name || !email || !message) {
+              showStatus('Please fill out all required fields.', 'error');
+              return;
+            }
+
+            // Simulate success (replace with real submit)
+            showStatus('Message sent successfully!', 'success');
+            form.reset();
+
+            // Optional: hide after a few seconds
+            setTimeout(() => status.classList.add('hidden'), 5000);
+          });
+
+          clearBtn.addEventListener('click', function () {
+            form.reset();
+            status.classList.add('hidden');
+            // Return focus to first field for better UX
+            form.name.focus();
+          });
+
+          // If hero image placeholder used, show fallback
+          function handleHeroFallback() {
+            const heroImg = document.getElementById('heroImg');
+            const fallback = document.getElementById('heroFallback');
+            if (heroImg) heroImg.style.display = 'none';
+            if (fallback) fallback.classList.remove('hidden');
+          }
+
+          // Auto-show hero fallback if placeholder present
+          window.addEventListener('DOMContentLoaded', function () {
+            const hero = document.getElementById('heroImg');
+            if (hero && (!hero.src || hero.src.includes('{{IMAGE_URL}}'))) {
+              handleHeroFallback();
+            }
+          });
+
+          // Expose helper for inline onerror usage (keeps markup simple)
+          window.handleHeroFallback = handleHeroFallback;
+        })();
+      </script>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-gray-900 text-gray-300 py-12" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <h2 class="text-xl font-semibold text-white mb-3">{{BRAND}}</h2>
+        <p class="text-gray-400 text-sm">Building clean and modern digital experiences with simplicity and speed.</p>
+        <div class="flex gap-4 mt-4" aria-label="Social links">
+          <a href="#" aria-label="Facebook" class="hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 10-11.5 9.9v-7H8v-3h2.5V9.5c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12H18l-.5 3h-2.5v7A10 10 0 0022 12z"/></svg></a>
+          <a href="#" aria-label="Twitter" class="hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4.5a9.4 9.4 0 01-2.6.7 4.6 4.6 0 002-2.5 9.3 9.3 0 01-3 1.2 4.6 4.6 0 00-7.9 4.2A13.1 13.1 0 013 3.6a4.6 4.6 0 001.4 6.1 4.5 4.5 0 01-2.1-.6v.1a4.6 4.6 0 003.7 4.5 4.7 4.7 0 01-2.1.1 4.6 4.6 0 004.3 3.2A9.3 9.3 0 012 19.5 13.2 13.2 0 009.1 21c8.5 0 13.2-7.1 13.2-13.2v-.6A9.4 9.4 0 0023 4.5z"/></svg></a>
+          <a href="#" aria-label="LinkedIn" class="hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 8.7h4v12H3zM10.5 8.7h3.6v1.6h.1c.5-1 1.8-2.1 3.8-2.1 4.1 0 4.9 2.7 4.9 6.2V21h-4v-5.5c0-1.3 0-3-1.8-3-1.8 0-2.1 1.4-2.1 2.9V21h-4z"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3">Product</h4>
+        <ul class="space-y-2 text-sm"><li><a href="#" class="hover:underline">Overview</a></li><li><a href="#" class="hover:underline">Pricing</a></li><li><a href="#" class="hover:underline">Updates</a></li></ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3">Resources</h4>
+        <ul class="space-y-2 text-sm"><li><a href="#" class="hover:underline">Docs</a></li><li><a href="#" class="hover:underline">Tutorials</a></li><li><a href="#" class="hover:underline">Support</a></li></ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3">Company</h4>
+        <ul class="space-y-2 text-sm"><li><a href="#" class="hover:underline">About</a></li><li><a href="#" class="hover:underline">Careers</a></li><li><a href="#" class="hover:underline">Contact</a></li></ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 mt-8 pt-6">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between text-sm text-gray-400">
+        <p>© <span id="year"></span> {{BRAND}}. All rights reserved.</p>
+        <div class="flex gap-4 mt-3 md:mt-0"><a href="#" class="hover:underline">Privacy</a><a href="#" class="hover:underline">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SITE SCRIPTS -->
+  <script>
+    // Mobile menu toggle
+    (function () {
+      const btn = document.getElementById('mobileMenuButton');
+      const menu = document.getElementById('mobile-menu');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        menu.classList.toggle('hidden');
+        menu.setAttribute('aria-modal', String(!expanded));
+      });
+    })();
+
+    // Footer dynamic year
+    (function () {
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+
+    // Hero fallback used by onerror
+    function handleHeroFallback() {
+      const heroImg = document.getElementById('heroImg');
+      const fallback = document.getElementById('heroFallback');
+      if (heroImg) heroImg.style.display = 'none';
+      if (fallback) fallback.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
+
